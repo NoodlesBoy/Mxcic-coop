@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Mèo Mây • Cùng nhau về đích</title>
+    <link rel="stylesheet" href="/fonts/500.css" />
+    <link rel="stylesheet" href="/fonts/800.css" />
+    <link rel="stylesheet" href="/fonts/900.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-3 font-black">
+        <svg
+          width="42"
+          height="42"
+          viewBox="0 0 44 44"
+          fill="#ffd455"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M4 18L6 5L17 12H27L38 5L40 18V30Q40 39 31 39H13Q4 39 4 30Z"
+          />
+          <path
+            d="M14 21v5m16-5v5m-12 2q4 6 8 0"
+            fill="none"
+            stroke-linecap="round"
+          /></svg
+        >MÈO MÂY
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="sound" aria-label="Âm thanh" title="Âm thanh"></button
+        ><button id="help" aria-label="Cách chơi">?</button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="art">
+          <h1>Mèo Mây</h1>
+          <canvas id="hero" width="1120" height="700"></canvas>
+        </div>
+        <div class="panel" id="panel">
+          <div class="flex items-center justify-between mb-6">
+            <h2>Vào chơi</h2>
+            <span class="badge">2–8 người</span>
+          </div>
+          <label for="name">Tên của bạn</label>
+          <input
+            id="name"
+            placeholder="Nhập biệt danh"
+            maxlength="12"
+            autocomplete="off"
+          />
+          <button class="main mt-4" id="create">＋ Tạo phòng mới</button>
+          <div class="line">hoặc vào phòng có sẵn</div>
+          <form class="flex gap-3">
+            <input
+              id="code"
+              placeholder="Mã phòng"
+              maxlength="4"
+              required
+              minlength="4"
+              autocomplete="off"
+              aria-label="Mã phòng"
+            /><button class="main mint" id="join">Tham gia</button>
+          </form>
+        </div>
+        <div id="waiting" class="panel" hidden>
+          <div class="flex items-center justify-between">
+            <label>Mã phòng</label><span class="badge" id="count"></span>
+          </div>
+          <button id="copy" title="Sao chép mã"></button>
+          <div id="list" class="grid grid-cols-2 gap-2 my-5"></div>
+          <button class="main" id="start"></button>
+          <button class="back" id="leave">Rời phòng</button>
+        </div>
+      </section>
+      <section id="play" hidden>
+        <div class="flex items-center justify-between mb-3 gap-2">
+          <b id="title"></b>
+          <div class="flex gap-2 items-center">
+            <span id="status"></span><button id="quit">Rời phòng</button>
+          </div>
+        </div>
+        <div class="board">
+          <canvas id="game" width="1620" height="810"></canvas>
+          <div id="end" hidden>
+            <div class="panel text-center">
+              <h2>Về đích rồi!</h2>
+              <p class="my-4">Cả đội đã vượt qua 3 hòn đảo.</p>
+              <button class="main" id="again">Về sảnh phòng</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mt-3 gap-2">
+          <span id="hint"></span><button id="reset">↻ Chơi lại (R)</button>
+        </div>
+        <div id="touch">
+          <button data-key="ArrowLeft">◀</button
+          ><button data-key="ArrowRight">▶</button
+          ><button data-key="Space">Nhảy ↑</button>
+        </div>
+      </section>
+    </main>
+    <footer class="flex justify-center gap-5">
+      <span><kbd>A</kbd> <kbd>D</kbd> Di chuyển</span
+      ><span><kbd>Space</kbd> Nhảy</span><span><kbd>R</kbd> Chơi lại</span>
+    </footer>
+    <dialog class="panel">
+      <h2>Cách chơi</h2>
+      <p class="my-4">
+        Tạo phòng và gửi mã cho bạn bè. Chủ phòng bắt đầu khi có đủ 2–8 mèo.
+      </p>
+      <p>
+        Dùng ← → hoặc A D để đi và đẩy bạn. Nhấn ↑, W hoặc Space để nhảy. Nhảy
+        lên đầu nhau để với tới chìa khóa.
+      </p>
+      <p class="my-4">
+        Mèo giữ chìa đến cửa trước. Cả đội cùng vào cửa để qua màn. Rơi hoặc
+        nhấn R sẽ đưa cả đội về đầu màn.
+      </p>
+      <button class="main" id="close">Đã hiểu</button>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/game.js"></script>
+  </body>
+</html>
